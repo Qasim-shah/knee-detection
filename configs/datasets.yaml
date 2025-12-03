@@ -1,0 +1,88 @@
+# Dataset ingestion metadata for Battery Knee Lab.
+# Each entry describes how to map source columns into the unified schema,
+# optional unit conversions, and file discovery details.
+datasets:
+  generic_csv:
+    description: Generic CSV already matching the unified schema.
+    file_pattern: "*.csv"
+    column_map: {}
+    unit_scaling: {}
+    constants:
+      dataset: generic
+      nominal_capacity_ah: 1.0
+  stanford_osf:
+    description: Stanford OSF EV-style aging dataset (NMC 21700 cells, UDDS protocol).
+    file_pattern: "*.csv"
+    column_map:
+      Cell: cell_id
+      Cycle_Index: cycle_index
+      Test_Time (s): timestamp
+      Capacity (Ah): capacity_ah
+      Temperature (C): temperature_c
+      Current (A): charge_c
+    unit_scaling:
+      timestamp: seconds_to_datetime
+      charge_c: a_to_c_rate
+    constants:
+      dataset: stanford_osf
+      nominal_capacity_ah: 3.3
+  mendeley_fixed_vs_arbitrary:
+    description: Mendeley fixed vs arbitrary current profile experiment (18650 cells).
+    file_pattern: "*.csv"
+    column_map:
+      experimental_cell_id: cell_id
+      cycle_number: cycle_index
+      capacity_ah: capacity_ah
+      temperature_celsius: temperature_c
+      current_a: charge_c
+    unit_scaling:
+      charge_c: a_to_c_rate
+    constants:
+      dataset: mendeley_fixed_vs_arbitrary
+      nominal_capacity_ah: 2.6
+  lfp_124_fastcharge:
+    description: LFP fast-charge to failure dataset (124 pouch cells).
+    file_pattern: "*.csv"
+    column_map:
+      cell: cell_id
+      cycle: cycle_index
+      discharge_capacity_ah: capacity_ah
+      surface_temp_c: temperature_c
+      internal_resistance_mohm: internal_resistance_mohm
+      fast_charge_flag: fast_charge
+    unit_scaling:
+      fast_charge: bool_from_int
+    constants:
+      dataset: lfp_124_fastcharge
+      nominal_capacity_ah: 50.0
+  evbattery_field:
+    description: Real-world EV field charging logs with capacity/health labels.
+    file_pattern: "*.parquet"
+    column_map:
+      vehicle_id: cell_id
+      session_cycle: cycle_index
+      estimated_capacity_kwh: capacity_ah
+      soh: soh
+      ambient_celsius: temperature_c
+      fast_charge: fast_charge
+    unit_scaling:
+      capacity_ah: kwh_to_ah
+      fast_charge: bool_from_int
+    constants:
+      dataset: evbattery_field
+      nominal_voltage_v: 360.0
+  nasa:
+    description: NASA randomized charge/discharge cycles (laboratory cells).
+    file_pattern: "*.csv"
+    column_map:
+      cell: cell_id
+      cycle_index: cycle_index
+      discharge_capacity: capacity_ah
+      temperature: temperature_c
+      resistance: internal_resistance_mohm
+      time: timestamp
+    unit_scaling:
+      timestamp: seconds_to_datetime
+    constants:
+      dataset: nasa
+      nominal_capacity_ah: 2.0

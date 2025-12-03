@@ -1,0 +1,6 @@
+# Install from pyproject.toml instead of maintaining duplicate dependency list
+# Use: pip install -e .
+# Or for development with tests: pip install -e ".[tests]"
+
+# For compatibility with older tools that require requirements.txt:
+-e .

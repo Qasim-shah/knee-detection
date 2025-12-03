@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Outputs (temporary test results)
+outputs/
+outputs_*/
+*.log
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Data (keep structure, ignore large files)
+data/raw/**/
+!data/raw/.gitkeep
+!data/raw/generic_sample.csv
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# ML models
+models/
+*.pkl
+*.joblib
+*.h5
+
+# Environment variables
+.env
+.env.local
+
+# OS
+Thumbs.db
+
+
